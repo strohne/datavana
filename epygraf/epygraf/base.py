@@ -372,8 +372,6 @@ def extract_long(df: pd.DataFrame, table_name: str, type=None,
     """
     Get rows by table name from a RAM DataFrame.
 
-    Mirrors epi_extract_long() from epi.R.
-
     :param df: A RAM DataFrame (output of db.fetch or api.fetch)
     :param table_name: The table name to filter (e.g. "articles")
     :param type: Filter by type(s). A string or list of strings.

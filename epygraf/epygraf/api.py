@@ -363,6 +363,7 @@ def table(endpoint, params=None, db=None, maxpages=1, compact=False, silent=Fals
 
     # Convert columns to appropriate types
     data = data.convert_dtypes()
+    data = data.drop_duplicates(ignore_index=True)
 
     # Compact: add database/table columns and normalise type column name
     if compact and not data.empty:
@@ -409,7 +410,6 @@ def fetch(table_name: str, params=None, db=None, maxpages: int = 1):
     params["idents"] = "id"
 
     data = table(table_name, params, db, maxpages, compact=True)
-    data = data.drop_duplicates(ignore_index=True)
     data = utils.move_cols_to_front(data, ["database", "table", "type", "id"])
     return data
 
